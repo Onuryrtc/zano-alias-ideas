@@ -1,2 +1,3 @@
-# zano-alias-ideas
-Generate creative Zano alias name ideas by theme.
+# Zano Alias Ideas
+
+Generate creative alias name ideas by theme.

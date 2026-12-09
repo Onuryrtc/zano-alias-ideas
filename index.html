@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zano Alias Ideas</title>
+<style>
+body{margin:0;background:#111;color:#ddd;font-family:system-ui;padding:20px}
+.wrap{max-width:440px;margin:auto}
+h1{color:#f472b6;text-align:center}
+select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:15px}
+button{background:#db2777;border:none;cursor:pointer}
+.ideas{margin-top:16px;display:grid;gap:8px}
+.idea{background:#1f1f1f;padding:12px;border-radius:10px;text-align:center;font-size:18px;color:#f9a8d4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Alias Name Ideas</h1>
+<select id="theme">
+<option value="crypto">Crypto</option>
+<option value="nature">Nature</option>
+<option value="tech">Tech</option>
+<option value="simple">Simple</option>
+</select>
+<button onclick="gen()">Generate Ideas</button>
+<div class="ideas" id="list"></div>
+</div>
+<script>
+const words = {
+  crypto:['zano','privacy','stealth','shadow','vault','cipher','anon','ledger','chain','coin'],
+  nature:['forest','river','mountain','ocean','leaf','stone','wind','sky','moon','star'],
+  tech:['node','kernel','pixel','byte','code','sync','data','net','hub','core'],
+  simple:['alpha','beta','delta','nova','apex','prime','zen','flux','pulse','orbit']
+};
+function gen(){
+  const t = document.getElementById('theme').value;
+  const w = words[t];
+  let html = '';
+  for(let i=0;i<5;i++){
+    const a = w[Math.floor(Math.random()*w.length)];
+    const b = Math.floor(Math.random()*90+10);
+    html += `<div class="idea">@${a}${b}</div>`;
+  }
+  document.getElementById('list').innerHTML = html;
+}
+</script>
+</body>
+</html>
